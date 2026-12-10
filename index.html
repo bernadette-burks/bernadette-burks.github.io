@@ -333,6 +333,143 @@
         justify-content: center;
       }
     }
+
+    
+/* =========================================
+   EXPANDABLE FEATURED PROJECT GRID
+   ========================================= */
+
+#projects .project-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+#projects .project-row > div {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+}
+
+/* Consistent card heights and alignment */
+
+#projects .glass-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  transition: border-color .3s ease,
+              box-shadow .3s ease;
+}
+
+#projects .glass-card:hover,
+#projects .glass-card:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(169, 107, 229, .18);
+}
+
+/* Temporary project artwork */
+
+.project-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at center,
+    #493064,
+    #191326 65%,
+    #080914
+  );
+  color: var(--accent);
+}
+
+.project-placeholder i {
+  font-size: 2.5rem;
+  opacity: .8;
+}
+
+/* Project launch links */
+
+.project-launch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Extend link across the entire card */
+
+.project-launch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-launch:hover {
+  color: #fff;
+}
+
+.project-launch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* View All Projects button */
+
+.view-projects {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.view-projects-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 9px 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--accent);
+  background: rgba(201, 154, 243, .04);
+  font-size: .85rem;
+  text-decoration: none;
+  transition: all .3s ease;
+}
+
+.view-projects-btn:hover {
+  background: rgba(201, 154, 243, .12);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(169, 107, 229, .2);
+}
+
+.view-projects-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Preserve mobile layout */
+
+@media (max-width: 700px) {
+  #projects .project-row {
+    grid-template-columns: 1fr;
+  }
+
+  .view-projects-btn {
+    width: 100%;
+  }
+}
+
   </style>
 <style>
  :root{--bg:#080914;--accent:#c99af3;--border:#76528e;--muted:#c3c0c8} body{background:var(--bg);font-size:14px;line-height:1.55} .navbar{position:sticky!important;top:0;padding:8px 0!important;background:#080914;z-index:1000} .navbar .container{max-width:1600px;padding-inline:24px} .navbar-brand{font-size:clamp(1.05rem,2vw,1.65rem);white-space:normal} .nav-link{font-family:'Cormorant Garamond',serif;font-size:1.15rem} .portfolio-grid{max-width:1600px;margin:auto;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,.9fr);gap:20px;align-items:start} section{padding:0;min-width:0;scroll-margin-top:90px} section>.container{max-width:none;padding:0} .hero{min-height:0;padding:24px 18px 26px 0;display:block;background:linear-gradient(90deg,#080914 35%,transparent),url('data:image/jpeg;base64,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') right center/auto 100% no-repeat;grid-column:1;grid-row:1} .hero::before{display:none} .hero .col-lg-8,.hero .row,.hero .container{width:100%;margin:0;padding:0} .hero .script-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,2.6vw,3rem)!important;line-height:1.02;color:var(--accent);margin-bottom:16px!important} .hero-subtitle{font-size:.94rem;line-height:1.55;margin-bottom:18px!important} .glow-btn,.outline-btn{padding:8px 17px;border-radius:8px;font-size:.9rem} .glow-btn{background:var(--accent);border-color:var(--accent)} #projects{grid-column:2;grid-row:1 / span 2;border-left:1px solid var(--border);padding-left:20px} .section-label{font-size:.68rem;letter-spacing:2px;margin-bottom:4px;color:var(--accent)} .section-title{font-size:clamp(1.55rem,2vw,2.25rem);line-height:1.05;margin-bottom:10px} .section-text{font-size:.88rem;line-height:1.55;max-width:none} .mb-5{margin-bottom:16px!important} .mb-4{margin-bottom:10px!important} .mt-4,.mt-5{margin-top:10px!important} .g-4,.gy-5{--bs-gutter-x:12px;--bs-gutter-y:12px} .glass-card{border-radius:12px;padding:12px;background:rgba(255,255,255,.035);overflow:hidden} .glass-card:hover{transform:none;border-color:var(--accent)} .glass-card h3{font-size:1.45rem;line-height:1.05} .project-art{width:calc(100% + 24px);max-width:none;margin:-12px -12px 12px;display:block;height:105px;object-fit:cover} .project-tag{padding:2px 7px;font-size:.68rem;margin:0 3px 4px 0} .project-preview{min-height:0;margin-top:8px;padding:9px;border-radius:8px} .code-line{height:4px;margin-bottom:5px} .project-preview .p-3{padding:7px!important} .text-secondary{color:var(--muted)!important} #about{grid-column:1;grid-row:2 / span 2} #about .col-lg-6{width:100%} #tools{grid-column:3;grid-row:1;border-left:1px solid var(--border);padding-left:18px} #tools .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0!important} #tools .row>div{width:auto;padding:0;margin:0} .tool-icon{width:100%;height:auto;min-height:48px;border-radius:8px;gap:2px;padding:5px;font-size:.75rem} .tool-icon i{font-size:1.1rem} #journey{grid-column:3;grid-row:2 / span 2;border-left:1px solid var(--border);padding-left:18px} #journey .col-lg-8{width:100%} .timeline-item{margin-bottom:12px;padding-left:12px} .timeline-item h4{font-size:1.1rem;margin-bottom:4px} .timeline-item::before{width:6px;height:6px;left:-3px} .portfolio-grid>section:has(.floating-quote){grid-column:2;grid-row:3} .floating-quote{font-size:1.65rem;font-style:italic;line-height:1.15;margin:0!important} .portfolio-grid>section:has(.floating-quote) .glass-card{padding:14px!important} #contact{grid-column:1/-1;border-top:1px solid var(--border);padding-top:18px} #contact .form-control{padding:9px;border-radius:8px;font-size:.9rem} .form-control::placeholder{color:#aaa} #contact textarea{height:85px} .social-link{width:36px;height:36px;font-size:1rem} footer{padding:14px 0} @media(min-width:1200px){#projects .col-lg-6{width:50%}} @media(max-width:1199px){.portfolio-grid{grid-template-columns:1fr 1fr} .portfolio-grid>section{grid-column:auto!important;grid-row:auto!important} #projects,#contact{grid-column:1/-1!important} #projects .col-lg-6{width:50%}} @media(max-width:700px){.portfolio-grid{display:flex;flex-direction:column;padding:16px;gap:24px} .portfolio-grid>section{width:100%;border-left:0!important;padding-left:0!important} #projects .col-lg-6{width:100%} .hero{text-align:left} .hero-buttons{justify-content:flex-start} .navbar .container{padding-inline:12px}} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
