@@ -361,14 +361,14 @@
 
     /* Project Grid Styling */
 
-    #projects .project-row {
+    #featwork .project-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin: 0;
     }
 
-    #projects .project-row>div {
+    #featwork .project-row>div {
       width: 100%;
       min-width: 0;
       padding: 0;
@@ -378,7 +378,7 @@
 
     /* Consistent card heights and alignment */
 
-    #projects .glass-card {
+    #featwork .glass-card {
       position: relative;
       display: flex;
       flex-direction: column;
@@ -387,8 +387,8 @@
         box-shadow .3s ease;
     }
 
-    #projects .glass-card:hover,
-    #projects .glass-card:focus-within {
+    #featwork .glass-card:hover,
+    #featwork .glass-card:focus-within {
       border-color: var(--accent);
       box-shadow: 0 0 20px rgba(169, 107, 229, .18);
     }
@@ -481,7 +481,7 @@
     /* Preserve mobile layout */
 
     @media (max-width: 700px) {
-      #projects .project-row {
+      #featwork .project-row {
         grid-template-columns: 1fr;
       }
 
@@ -597,7 +597,7 @@
       border-color: var(--accent)
     }
 
-    #projects {
+    #featwork {
       grid-column: 2;
       grid-row: 1 / span 2;
       border-left: 1px solid var(--border);
@@ -822,7 +822,7 @@
         grid-row: auto !important
       }
 
-      #projects,
+      #featwork,
       #contact {
         grid-column: 1/-1 !important
       }
@@ -924,18 +924,18 @@
         padding-bottom: 0;
       }
 
-      .desktop-stack #projects {
+      .desktop-stack #featwork {
         padding-left: 20px;
       }
 
-      #projects .project-row {
+      #featwork .project-row {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
         margin: 0;
       }
 
-      #projects .project-row>div {
+      #featwork .project-row>div {
         width: auto;
         padding: 0;
         margin: 0;
@@ -973,7 +973,7 @@
         order: 1;
       }
 
-      #projects {
+      #featwork {
         order: 2;
       }
 
@@ -993,22 +993,22 @@
         order: 6;
       }
 
-      #projects .project-row>div {
+      #featwork .project-row>div {
         width: 50%;
       }
     }
 
     @media (max-width:700px) {
-      #projects .project-row>div {
+      #featwork .project-row>div {
         width: 100%;
       }
     }
   </style>
   <style>
-    #projects .project-row > div { width: 100%; }
-    #projects .project-art.project-placeholder { display: flex; }
-    #projects .glass-card { min-width: 0; }
-    #projects .glass-card .mt-4 { margin-bottom: 8px; }
+    #featwork .project-row > div { width: 100%; }
+    #featwork .project-art.project-placeholder { display: flex; }
+    #featwork .glass-card { min-width: 0; }
+    #featwork .glass-card .mt-4 { margin-bottom: 8px; }
   </style>
 </head>
 
@@ -1025,8 +1025,9 @@
       </button>
       <div class="collapse navbar-collapse" id="navMenu">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
           <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#featwork">Featured Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
           <li class="nav-item"><a class="nav-link" href="#tools">Tools</a></li>
           <li class="nav-item"><a class="nav-link" href="#journey">Journey</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
@@ -1090,6 +1091,7 @@
       </section>
     </div>
 
+    
     <!-- Featured Work Section -->
 
     <!-- Desktop Row -->
@@ -1136,7 +1138,7 @@
 
                 </div> <!-- End of Project 1 Tags -->
                 <a href="https://ufocred.streamlit.app/" target="_blank" rel="noopener noreferrer"
-                  class="project-launch" aria-label="Launch UFO Credibility Project (opens in a new tab)">
+                  class="project-launch" aria-label="Launch UFO Cred (opens in a new tab)">
                   Launch App <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                 </a>
               </div> <!-- End of Project 1 Image Card -->
@@ -1210,7 +1212,7 @@
                   <span class="project-tag">Google API</span>
                 </div>
                 <a href="https://bernadette-burks.github.io/lineage-lens/" target="_blank" rel="noopener noreferrer"
-                  class="project-launch" aria-label="Launch Project Three (opens in a new tab)">
+                  class="project-launch" aria-label="Launch Lineage Lens (opens in a new tab)">
                   Launch App <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                 </a>
               </div> <!-- End of Project 3 Image Card -->
@@ -1229,24 +1231,24 @@
                 <div class="d-flex justify-content-between align-items-start mb-4">
                   <div>
                     <h3>CareLearn</h3>
-                    <p class="text-secondary mb-0">Risk-Based Classification • Autonomous AI
+                    <p class="text-secondary mb-0">Risk-Based Classification • Agentic AI
                     </p>
                   </div>
                   <i class="bi bi-camera fs-2"></i>
                 </div>
                 <p class="section-text">
-                  A synthetic-data-only prototype of a risk-based EHR documentation training agent for healthcare settings.
+                  A synthetic-data-only prototype of a risk-based EHR documentation training agent.
                 </p>
 
                 <!-- Project 4 Tags -->
                 <div class="mt-4">
                   <span class="project-tag">Python</span>
-                  <span class="project-tag">Multi-step reasoning</span>
-                  <span class="project-tag">Data Parsing</span>
+                  <span class="project-tag">AI Agent</span>
+                  <span class="project-tag">Parsing</span>
                   <span class="project-tag">JSON</span>
                 </div>
-                <a href="https://example.com/project-four" target="_blank" rel="noopener noreferrer"
-                  class="project-launch" aria-label="Launch Project Four (opens in a new tab)">
+                <a href="https://bernadette-burks.github.io/lineage-lens/" target="_blank" rel="noopener noreferrer"
+                  class="project-launch" aria-label="Launch CareLearn (opens in a new tab)">
                   Launch App <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                 </a>
               </div> <!-- End of Project 4 Image Card -->
@@ -1254,7 +1256,7 @@
 
           </div> <!-- End of Project Grid -->
           <div class="view-projects">
-            <a class="view-projects-btn" href="https://share.streamlit.io/user/bernadette-burks">View All Projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a class="view-projects-btn" href="hhttps://bernadette-burks.github.io/projects.html/">View All Projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
           </div>
         </div> <!-- End of Featured Work Container -->
       </section> <!-- End of Projects Section -->
@@ -1267,44 +1269,82 @@
         <div class="container">
           <p class="section-label">Languages &amp; Tools</p>
           <div class="row g-4 mt-2 justify-content-center">
+
+            <!-- Python Tool -->
             <div class="col-6 col-md-4 col-lg-2">
               <div class="tool-icon mx-auto">
                 <i class="bi bi-filetype-py"></i>
                 <span>Python</span>
               </div>
             </div>
+
+            <!-- HTML Tool -->
             <div class="col-6 col-md-4 col-lg-2">
               <div class="tool-icon mx-auto">
                 <i class="bi bi-filetype-html"></i>
                 <span>HTML5</span>
               </div>
             </div>
+
+            <!-- CSS Tool -->
             <div class="col-6 col-md-4 col-lg-2">
               <div class="tool-icon mx-auto">
                 <i class="bi bi-filetype-css"></i>
                 <span>CSS3</span>
               </div>
             </div>
+
+            <!-- Bootstrap Tool -->
             <div class="col-6 col-md-4 col-lg-2">
               <div class="tool-icon mx-auto">
                 <i class="bi bi-bootstrap"></i>
                 <span>Bootstrap</span>
               </div>
             </div>
+
+            <!-- Github Tool -->
             <div class="col-6 col-md-4 col-lg-2">
               <div class="tool-icon mx-auto">
                 <i class="bi bi-github"></i>
                 <span>GitHub</span>
               </div>
             </div>
+
+            <!-- OpenAI Tool -->
             <div class="col-6 col-md-4 col-lg-2">
               <div class="tool-icon mx-auto">
-                <i class="bi bi-bar-chart-line"></i>
-                <span>Pandas</span>
+                <i class="bi bi-openai"></i>
+                <span>OpenAI</span>
+              </div>
+            </div>
+
+            <!-- PowerShell Tool -->
+            <div class="col-6 col-md-4 col-lg-2">
+              <div class="tool-icon mx-auto">
+                <i class="bi bi-terminal"></i>
+                <span>PowerShell</span>
+              </div>
+            </div>
+
+        <!-- VS Code Tool -->
+        <div class="col-6 col-md-4 col-lg-2">
+              <div class="tool-icon mx-auto">
+                <i class="bi bi-code"></i>
+                <span>VS Code</span>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- Github Tool -->
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="tool-icon mx-auto">
+                <i class="bi bi-filetype-md">
+                <span>Markdown</span>
+              </div>
+            </div>
+          </div>
+        </div> 
 
         <!-- Journey Section -->
       </section>
