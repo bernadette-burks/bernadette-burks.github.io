@@ -12,6 +12,8 @@
   <title>
     Bernadette Burks, Applied AI Engineer &amp; App Developer
   </title>
+  <!-- Link to Bootstrap Icon SVG -->
+  <link rel="icon" type="image/svg+xml" href="/rocket-takeoff.svg" filter="hue-rotate(180deg) saturate(0.80)" />
  
   <!-- Bootstrap Framework -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -21,6 +23,7 @@
  
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link rel="stylesheet" href="https://googleapis.com"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Parisienne&amp;display=swap"
@@ -167,17 +170,31 @@
       z-index: 1;
     }
 
+    /* Style the h1 in the hero section to be medium sized in an elegant font and have a gradient color that matches the accent color of the website. Use a clamp function to make the font size responsive to different screen sizes. Add attribute to keep text centered in section within responsive format*/
     .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      text-shadow: 0 0 10px #a56be5;
+      margin: 0 0 14px;
       color: var(--accent);
-      font-size: clamp(2rem, 2.8vw, 3.25rem);
-      line-height: 1.04;
-      font-weight: 500;
-      margin: 0 0 20px;
+      font-size: clamp(1.5rem, 1.8vw, 2.25rem); /* 3 attributes represent: minimum font size, preferred font size based on viewport width, maximum font size */
+      line-height: 0.9;
+      text-align: center;
     }
 
-    .hero-subtitle {
-      font-size: .9rem;
-      margin: 0;
+    /* Create a circular profile image that sits centered under the h1 and adapts to the size of hero section. Make sure space between image and h1 is the same as between the image bottom and section border. Add a stylish filter to the image. Soften colors on the image. */
+    .hero-img {
+      display: block;
+      transform: grayscale(100%);
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      margin-left: auto;
+      margin-right: auto;
+      filter: saturate(0.80) drop-shadow(0 0 10px #a56be5)
     }
 
     .sparkle {
@@ -197,11 +214,12 @@
       }
     }
 
-    /* Featured projects */
+    /* Featured projects. Shorten the height of the project cards. */
     .project-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
+      grid-auto-rows: 1fr;
     }
 
     .glass-card {
@@ -231,6 +249,7 @@
       margin: -16px -16px 16px;
       aspect-ratio: 2.35;
       object-fit: cover;
+      max-height: 100px;
     }
 
     .project-heading {
@@ -585,11 +604,7 @@
           <h1>
             Applied AI Engineering &amp; App Development
           </h1>
-          <p class="hero-subtitle">
-            My name is Bernadette and I'm a science geek, artist, mom, and cat lady extraordinaire currently
-            building the skills of my dream job!
-            I enjoy coding and creating around a wide variety of human interest topics. 🛸
-          </p>
+          <img alt="Bernadette Burks, MS, BFA" class="hero-img" src="/profilepic.jpg" />
         </div>
       </section>
 
@@ -616,7 +631,7 @@
       </section>
     </div>
 
-   <!-- Featured Work Section -->
+    <!-- Featured Work Section -->
 
     <!-- Desktop Row -->
     <div class="desktop-stack">
@@ -972,7 +987,25 @@
           </div>
         </div>
       </section>
-    </div>
+
+  <!-- Credentials Section (Insert under Tools section in layout) -->
+      <section id="tools">
+        <div class="container">
+          <p class="section-label">
+            Credentials
+          </p>
+          <p class="section-text">
+            Master of Science in Artificial Intelligence, New England College (2026)
+          </p>
+          <p class="section-text">
+            Master of Science in Data Science, New England College (2025)
+          </p>
+          <p class="section-text">
+            Bachelor of Fine Arts in Painting, Maine College of Art and Design (2015)
+          </p>
+        </div>
+      </section>
+      </div>  
 
     <!-- Contact Section -->
     <section id="contact">
